@@ -1,0 +1,123 @@
+# Instructions
+
+## About
+<p>This Extension is a fork of "Swift Selection Search (SSS)".</p>
+<p>When you select text or image on a webpage, you can quickly search from the popup or contextmenu.</p>
+<p><strong>By default, popup appears when you drag an image, selected text, or link, but you can choose from the following behaviors.</strong><br>
+	&nbsp;&nbsp;"Popup/icons behaviour" -> "Opening behaviour":<br>
+	&nbsp;&nbsp;(Off / Auto / Hold Alt / Keyboard-only / Middle mouse button / Click / Drag)</p>
+<br>
+<p>There are <a target="_blank" href="https://addons.mozilla.org/firefox/addon/searchfrompopuporcontextmenu/">Firefox</a> and <a target="_blank" href="https://microsoftedge.microsoft.com/addons/detail/hlikagndoiibjkblhopoajeonpkfgiko">Microsoft Edge(Chrome)</a> versions.</p>
+<p>Microsoft Edge version also works with Chromium-based browsers such as Chrome, but there's no technical support.</p>
+
+### detail
+<p>please see <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/">this page</a></p>
+
+## Add engine
+* <p>Add with one click.</p>  
+  <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/wiki/Example-engines">Example engines</a>
+* <p>Other method</p>  
+  <img src="https://addons.cdn.mozilla.net/user-media/previews/full/226/226002.png?modified=1587300990" alt="add search engine from the text box context menu" title="add search engine from the text box context menu" width="250px" height="">
+
+## Quick setup
+<ol>
+	<li>Add new search engines using the <em>Add engine</em> button in the <em>Search engines</em> section below. SSS comes with a few examples! You can also load engines from Firefox (the ones used in the search bar).</li>
+	<li>Engines appear in a popup and/or context menu when you select text on a page. When you click one, the search URL you defined is called and <code>{searchTerms}</code> gets replaced by whatever text is selected.</li>
+	<li>For customizing popup look, context menu, click behaviour, etc, please explore the options in this page. ;)</li>
+</ol>
+
+## Problems?
+<ul>
+	<li>Some blocking lists in your ad blocker can stop certain search engine icons or names from loading! If an icon doesn't show up, please check that. (ex.: YouTube may be blocked by <i>Fanboy's Annoyance List</i>. Sometimes simply renaming "YouTube" to something else like "YouTub" works too!)</li>
+	<li>Some search engine icons may not appear if they are <code>resource://</code> links (some imported engines have those). This is normal, unfortunately. Please try finding another icon for the engine, or delete the icon link and SSS will try getting it for you.</li>
+	<li>If the popup does not appear at all on a website or parts of a website, it may be due to that site's content policy. For example, <i>addons.mozilla.org</i> disables page modifications, and <i>bugzilla.mozilla.org</i> can block images. If, however, you think this may be an incompatibility with SSS, please report it using the <a target="_blank" href="https://github.com/CanisLupus/swift-selection-search/issues">issues page</a> and I'll see what I can do!</li>
+	<li>Is your problem not here? Or maybe you found a bug? Contact me or post an issue <a target="_blank" href="https://github.com/CanisLupus/swift-selection-search/issues">here</a>.</li>
+	<li><em>Fork-specific issues please contact <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/issues">GitHub Issues</a> in Japanese or Your first language.</em></li>
+	<li>If you want popup to work on Mozilla websites as well, you need to change "<var>privacy.resistFingerprinting.block_mozAddonManager</var>" and "<var>extensions.webextensions.restrictedDomains</var>". Please refer to <a target="_blank" href="https://www.ghacks.net/2017/10/27/how-to-enable-firefox-webextensions-on-mozilla-websites/">How to enable Firefox WebExtensions on Mozilla websites - gHacks Tech News</a></li>
+</ul>
+
+## I don't know how to add a particular site...
+<details>
+	<summary>[Press to expand/collapse]</summary>
+	<ul>
+		<li>It's not always easy to figure out! I'll try to help. :)</li>
+		<li>After using a search bar on a website, the site will usually place what you searched for in the URL somewhere. For example, if you search for <em>Firefox Add-ons</em> on Google, Google adds <code>q=Firefox+Add-ons</code> to the URL (among probably a lot of other things). <var>q</var> is the parameter Google uses for user queries. Other sites will use different structures, but what you wrote should be there (unless the site uses POST requests, but that's another story!).</li>
+		<li>SSS needs a search URL that says <code>{searchTerms}</code> in the part where your query usually goes. In the previous example, that means replacing <code>q=Firefox+Add-ons</code> with <code>q={searchTerms}</code>.</li>
+		<li>Tips
+			<ul>
+				<li>Check the search URLs of the search engines that come with SSS! They may help.</li>
+				<li>Many websites use the <em>?</em> symbol and then add a lot of parameters separated with the <em>&</em> symbol. You'll usually be looking for the parameter that represents your query and replacing that with <code>{searchTerms}</code>.</li>
+				<li>Most of the time, the URL also contains a lot of unnecessary parameters. Removing them is mostly trial and error.</li>
+				<li>Sometimes it's not a parameter, and sometimes it's in another place in the URL. Sometimes websites are complicated. :(</li>
+			</ul>
+		</li>
+	</ul>
+</details>
+
+## Advanced usage
+<details>
+	<summary>[Press to expand/collapse]</summary>
+	<ul>
+		<li>
+			Being able to change the encoding is sometimes essential for websites that use non-latin alphabets like Japanese, Chinese, etc. If you run into problems with such websites try changing the encoding from UTF-8 to a more adequate one (it depends on what encoding the website uses for its search!).
+		</li>
+		<li>
+			Most <a target="_blank" href="https://developer.mozilla.org/docs/Web/API/URL#Properties">JavaScript URL properties</a> are available for search URLs as <code>{hash}</code>, <code>{host}</code>, <code>{hostname}</code>, <code>{href}</code>, <code>{origin}</code>, <code>{password}</code>, <code>{pathname}</code>, <code>{port}</code>, <code>{protocol}</code>, <code>{search}</code> and <code>{username}</code>. For example, if <code>{hostname}</code> is present in the search URL when searching, it will be replaced by the website domain you are on (ex.: google.com).
+		</li>
+		<li>
+			<code>{searchTerms}</code> supports text replacements in the format <code>{searchTerms{original text|new text}}</code>, allowing multiple pairs of <code>{original text|new text}</code>.
+			<ul>
+				<li>
+					So if you want to always replace spaces in your search with "+", and "@" with "at", you can use <code>{searchTerms{ |+}{@|at}}</code> in your search engine.
+				</li>
+				<li>
+					Since SSS uses the special characters <code>\</code>, <code>{</code>, <code>|</code>, and <code>}</code> for delimiting the replacements, if you want to use these characters in the replacement itself, you should precede them with a <code>\</code>. This is called "escaping characters". For example, <code>{searchTerms{\{|\}}}</code> replaces <i>{</i> with <i>}</i> in your text and <code>{searchTerms{ |\\}}</code> replaces spaces with a <i>\</i>.
+				</li>
+				<li>
+				Replacements can also be <a target="_blank" href="https://developer.mozilla.org/docs/Web/JavaScript/Guide/Regular_Expressions">regular expressions</a>. If you don't know these, it's okay. It's way beyond the scope of these instructions to explain them.
+				<ul>
+					<li>
+						These come in the form of either <code>{searchTerms{re/your_regex_here/flags_here}}</code>, where the selected text will be replaced with only the characters that match the expression, or <code>{searchTerms{re/your_regex_here/flags_here|replacement}}</code>, where the match will be replaced with the replacement. If you use the <code>g</code> flag that matches all occurrences, each of them will be replaced with the replacement.
+					</li>
+					<li>
+						Replacements support match groups, so $1 in the replacement corresponds to the first match, $2 to the second, etc.
+					</li>
+					<li>
+						As examples, if you want to remove all non-alphanumeric characters from the searchTerms you can use <code>{searchTerms{re/[0-9a-z]/gi}}</code> (<code>g</code> finds all matches and <code>i</code> is case insensitiveness). To find words separated by spaces and switch them you can use <code>{searchTerms{re/(\w+)\s+(\w+)/g|$2 $1}}</code>. This will transform any two words like "John Smith" into "Smith John".
+					</li>
+				</ul>
+			</ul>
+		</li>
+		<li>
+			<code>{searchTerms}</code> supports using only part of the selected text with the indexing format <code>{searchTerms[index]}</code> or <code>{searchTerms[start:end]}</code> (start and end both optional).
+			<ul>
+				<li>
+					<code>{searchTerms[index]}</code> allows selecting a character at a certain position (zero based), so if you search for "Firefox" and use <code>{searchTerms[0]}</code> you will get "F", and if you use <code>{searchTerms[2]}</code> you will get "r".
+				</li>
+				<li>
+					<code>{searchTerms[start:end]}</code> is for multiple characters, so <code>{searchTerms[0:2]}</code> for "Firefox" gives you "Fi", <code>{searchTerms[2:5]}</code> gives you "ref", <code>{searchTerms[2:]}</code> gives you "refox", and <code>{searchTerms[:5]}</code> gives you "Firef".
+				</li>
+				<li>
+					Indexing with negative numbers is also allowed, where <code>{searchTerms[-1]}</code> gives the last character of the selected text, and <code>{searchTerms[-3:]}</code> gives the last three.
+				</li>
+			</ul>
+		</li>
+		<li>
+			<code>{searchTerms}</code> support functions. These are in the format <code>{searchTerms(function_name)}</code>.
+			<ul>
+				<li>
+					<code>{searchTerms(lowercase)}</code> and <code>{searchTerms(uppercase)}</code> respectively convert the text to <i>lower case</i> and <i>UPPER CASE</i>.
+				</li>
+				<li>
+					<code>{searchTerms(encodeURIComponent)}</code> applies URL encoding to the text, replacing forbidden URL characters with their escaped versions. For example, % is replaced by %25, / is replaced by %2F, etc. NOTE: SSS <strong>always</strong> applies URL encoding after all replacements happen (otherwise the URL could have invalid characters), so this function should be used only for the rare sites that apply encoding more than once, or apply encoding and then do additional modifications.
+				</li>
+			</ul>
+		</li>
+		<li>
+			Any <code>{searchTerms}</code> modifications (replacements, indexing, functions) can be used in conjunction. So something like <code>{searchTerms[2:5]{ |+}{@|at}(lowercase)}</code> is valid and will apply each modification in the given order, so first selecting only characters 2, 3 and 4, then converting any spaces and @, and then converting the result to lowercase.
+		</li>
+	</ul>
+</details>
+
+## Bookmarklet APIs (experimental)
+<p>please see <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/wiki/Bookmarklet-APIs">this Wiki</a></p>
