@@ -1,38 +1,63 @@
-# Instructions
+# table of contents
+1. [About](#about)
+   1. [detail](#detail)
+1. [Add search engine](#add-search-engine)
+1. [Quick setup](#quick-setup)
+1. [Change keyboard shortcuts](#change-keyboard-shortcuts)
+1. [Problems?](#problems)
+1. [I don't know how to add a particular site...](#i-dont-know-how-to-add-a-particular-site)
+1. [Advanced usage](#advanced-usage)
+1. [Bookmarklet APIs (experimental)](#bookmarklet-apis-experimental)
 
 ## About
 <p>This Extension is a fork of "Swift Selection Search (SSS)".</p>
 <p>When you select text or image on a webpage, you can quickly search from the popup or contextmenu.</p>
 <p><strong>By default, popup appears when you drag an image, selected text, or link, but you can choose from the following behaviors.</strong><br>
-	&nbsp;&nbsp;"Popup/icons behaviour" -> "Opening behaviour":<br>
+	&nbsp;&nbsp;<a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> -> "Popup/icons behaviour" -> "Opening behaviour":<br>
 	&nbsp;&nbsp;(Off / Auto / Hold Alt / Keyboard-only / Middle mouse button / Click / Drag)</p>
 <br>
 <p>There are <a target="_blank" href="https://addons.mozilla.org/firefox/addon/searchfrompopuporcontextmenu/">Firefox</a> and <a target="_blank" href="https://microsoftedge.microsoft.com/addons/detail/hlikagndoiibjkblhopoajeonpkfgiko">Microsoft Edge(Chrome)</a> versions.</p>
 <p>Microsoft Edge version also works with Chromium-based browsers such as Chrome, but there's no technical support.</p>
 
 ### detail
-<p>please see <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/">this page</a></p>
+<p>please see <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/blob/master/README.md#readme">this page</a></p>
 
-## Add engine
-* <p>Add with one click.</p>  
-  <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/wiki/Example-engines">Example engines</a>
-* <p>Other method</p>  
-  <img src="https://addons.cdn.mozilla.net/user-media/previews/full/226/226002.png?modified=1587300990" alt="add search engine from the text box context menu" title="add search engine from the text box context menu" width="250px" height="">
+## Add search engine
+* Add the engine you need in one click.  
+  <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/wiki/Example-engines">Example engines</a> page
+
+* Other method  
+  <img src="https://addons.cdn.mozilla.net/user-media/previews/full/226/226002.png" alt="add search engine from the text box context menu" title="add search engine from the text box context menu" width="250">
+
+* Add manually  
+  <a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> -> "Search engines" -> "Add engine" button
+
+* Import Firefox browser One-Click Search Engines  
+  <a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> -> "Search engines" -> "Load Firefox search engines"<br>
+  Firefox 79 or later: User-added engines can be imported. However, due to changes in the Firefox specification, the default built-in engine cannot be imported. Instead, add it from <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/wiki/Example-engines">Example engines</a> page etc.
 
 ## Quick setup
 <ol>
 	<li>Add new search engines using the <em>Add engine</em> button in the <em>Search engines</em> section below. SSS comes with a few examples! You can also load engines from Firefox (the ones used in the search bar).</li>
 	<li>Engines appear in a popup and/or context menu when you select text on a page. When you click one, the search URL you defined is called and <code>{searchTerms}</code> gets replaced by whatever text is selected.</li>
-	<li>For customizing popup look, context menu, click behaviour, etc, please explore the options in this page. ;)</li>
+	<li>For customizing popup look, context menu, click behaviour, etc, please explore the <a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> page. ;)</li>
 </ol>
 
+## Change keyboard shortcuts
+* Firefox: [Manage extension shortcuts in Firefox](https://support.mozilla.org/kb/manage-extension-shortcuts-firefox).
+* Chrome: Type chrome://extensions/shortcuts in the address bar and press Enter.
+
 ## Problems?
+<blockquote>
+	<ul>
+		<li>Some blocking lists in your ad blocker can stop certain search engine icons or names from loading! If an icon doesn't show up, please check that. (ex.: YouTube may be blocked by <i>Fanboy's Annoyance List</i>. Sometimes simply renaming "YouTube" to something else like "YouTub" works too!)</li>
+		<li>Some search engine icons may not appear if they are <code>resource://</code> links (some imported engines have those). This is normal, unfortunately. Please try finding another icon for the engine, or delete the icon link and SSS will try getting it for you.</li>
+		<li>If the popup does not appear at all on a website or parts of a website, it may be due to that site's content policy. For example, <i>addons.mozilla.org</i> disables page modifications, and <i>bugzilla.mozilla.org</i> can block images. If, however, you think this may be an incompatibility with SSS, please report it using the <a target="_blank" href="https://github.com/CanisLupus/swift-selection-search/issues">SSS issues page</a> and I'll see what I can do!</li>
+		<li>Is your problem not here? Or maybe you found a bug? Contact me or post an issue <a target="_blank" href="https://github.com/CanisLupus/swift-selection-search/issues">SSS issues page</a>.</li>
+	</ul>
+</blockquote>
 <ul>
-	<li>Some blocking lists in your ad blocker can stop certain search engine icons or names from loading! If an icon doesn't show up, please check that. (ex.: YouTube may be blocked by <i>Fanboy's Annoyance List</i>. Sometimes simply renaming "YouTube" to something else like "YouTub" works too!)</li>
-	<li>Some search engine icons may not appear if they are <code>resource://</code> links (some imported engines have those). This is normal, unfortunately. Please try finding another icon for the engine, or delete the icon link and SSS will try getting it for you.</li>
-	<li>If the popup does not appear at all on a website or parts of a website, it may be due to that site's content policy. For example, <i>addons.mozilla.org</i> disables page modifications, and <i>bugzilla.mozilla.org</i> can block images. If, however, you think this may be an incompatibility with SSS, please report it using the <a target="_blank" href="https://github.com/CanisLupus/swift-selection-search/issues">issues page</a> and I'll see what I can do!</li>
-	<li>Is your problem not here? Or maybe you found a bug? Contact me or post an issue <a target="_blank" href="https://github.com/CanisLupus/swift-selection-search/issues">here</a>.</li>
-	<li><em>Fork-specific issues please contact <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/issues">GitHub Issues</a> in Japanese or Your first language.</em></li>
+	<li><em>Fork(This Extension)-specific issues please contact <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/issues">GitHub Issues</a> in Japanese or Your first language.</em></li>
 	<li>If you want popup to work on Mozilla websites as well, you need to change "<var>privacy.resistFingerprinting.block_mozAddonManager</var>" and "<var>extensions.webextensions.restrictedDomains</var>". Please refer to <a target="_blank" href="https://www.ghacks.net/2017/10/27/how-to-enable-firefox-webextensions-on-mozilla-websites/">How to enable Firefox WebExtensions on Mozilla websites - gHacks Tech News</a></li>
 </ul>
 
@@ -40,7 +65,6 @@
 <details>
 	<summary>[Press to expand/collapse]</summary>
 	<ul>
-		<li>It's not always easy to figure out! I'll try to help. :)</li>
 		<li>After using a search bar on a website, the site will usually place what you searched for in the URL somewhere. For example, if you search for <em>Firefox Add-ons</em> on Google, Google adds <code>q=Firefox+Add-ons</code> to the URL (among probably a lot of other things). <var>q</var> is the parameter Google uses for user queries. Other sites will use different structures, but what you wrote should be there (unless the site uses POST requests, but that's another story!).</li>
 		<li>SSS needs a search URL that says <code>{searchTerms}</code> in the part where your query usually goes. In the previous example, that means replacing <code>q=Firefox+Add-ons</code> with <code>q={searchTerms}</code>.</li>
 		<li>Tips
