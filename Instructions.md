@@ -2,8 +2,11 @@
 1. [About](#about)
    1. [detail](#detail)
 1. [Add search engine](#add-search-engine)
-1. [Quick setup](#quick-setup)
 1. [Change keyboard shortcuts](#change-keyboard-shortcuts)
+1. [Tips](#tips)
+1. [How to use Omnibox search](#how-to-use-omnibox-search)
+   1. [input example](#input-example)
+1. [Quick setup](#quick-setup)
 1. [Problems?](#problems)
 1. [I don't know how to add a particular site...](#i-dont-know-how-to-add-a-particular-site)
 1. [Advanced usage](#advanced-usage)
@@ -36,16 +39,40 @@
   <a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> -> "Search engines" -> "Load Firefox search engines"<br>
   Firefox 79 or later: User-added engines can be imported. However, due to changes in the Firefox specification, the default built-in engine cannot be imported. Instead, add it from <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/wiki/Example-engines">Example engines</a> page etc.
 
+## Change keyboard shortcuts
+* Firefox: [Manage extension shortcuts in Firefox](https://support.mozilla.org/kb/manage-extension-shortcuts-firefox).
+* Chrome: Type `chrome://extensions/shortcuts` in the address bar and press Enter.
+
+## Tips
+If you select a search engine while popup searchBox is empty, it will be searched by the contents of the clipboard.
+
+## How to use Omnibox search
+1. Set Hotkey to the search engine from <a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a>. (For example `g`)
+1. Type `s !g searchQuery` in your browser Omnibox(address bar) and confirm, and the engine associated with `g` will search.
+
+Suggestions can also be used if the suggestion function is enabled.
+If you omit `!g`, you will be searched with the engine associated with `Enter`. It may be useful to set Enter to the Hotkey of the engine you use most often.
+
+### input example:
+| Hotkey | Omnibox Input |
+| ---- | ---- |
+| Enter | `s searchQuery` |
+| g | `s !g searchQuery` |
+| Ctrl+g | `s !c+g searchQuery` |
+| Shift+g | `s !s+g searchQuery` |
+| Alt+g | `s !a+g searchQuery` |
+| Meta+g | `s !m+g searchQuery` |
+| Ctrl+Shift+g | `s !cs+g searchQuery` |
+| Ctrl+Shift+Alt+g | `s !csa+g searchQuery` |
+
+If two or more extensions define the same keyword(`s`), then the extension that was installed last gets to control the keyword. Any previously installed extensions that defined the same keyword will no longer be able to use the omnibox API.
+
 ## Quick setup
 <ol>
 	<li>Add new search engines using the <em>Add engine</em> button in the <em>Search engines</em> section below. SSS comes with a few examples! You can also load engines from Firefox (the ones used in the search bar).</li>
 	<li>Engines appear in a popup and/or context menu when you select text on a page. When you click one, the search URL you defined is called and <code>{searchTerms}</code> gets replaced by whatever text is selected.</li>
 	<li>For customizing popup look, context menu, click behaviour, etc, please explore the <a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> page. ;)</li>
 </ol>
-
-## Change keyboard shortcuts
-* Firefox: [Manage extension shortcuts in Firefox](https://support.mozilla.org/kb/manage-extension-shortcuts-firefox).
-* Chrome: Type chrome://extensions/shortcuts in the address bar and press Enter.
 
 ## Problems?
 <blockquote>
@@ -58,7 +85,7 @@
 </blockquote>
 <ul>
 	<li><em>Fork(This Extension)-specific issues please contact <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/issues">GitHub Issues</a> in Japanese or Your first language.</em></li>
-	<li>If you want popup to work on Mozilla websites as well, you need to change "<var>privacy.resistFingerprinting.block_mozAddonManager</var>" and "<var>extensions.webextensions.restrictedDomains</var>". Please refer to <a target="_blank" href="https://www.ghacks.net/2017/10/27/how-to-enable-firefox-webextensions-on-mozilla-websites/">How to enable Firefox WebExtensions on Mozilla websites - gHacks Tech News</a></li>
+	<li>For the extension to work on the Mozilla Web site, you must change the "<var>privacy.resistFingerprinting.block_mozAddonManager</var>" and "<var>extensions.webextensions.restrictedDomains</var>". Please refer to <a target="_blank" href="https://www.ghacks.net/2017/10/27/how-to-enable-firefox-webextensions-on-mozilla-websites/">How to enable Firefox WebExtensions on Mozilla websites - gHacks Tech News</a></li>
 </ul>
 
 ## I don't know how to add a particular site...
