@@ -11,6 +11,7 @@
 1. [I don't know how to add a particular site...](#i-dont-know-how-to-add-a-particular-site)
 1. [Advanced usage](#advanced-usage)
 1. [Bookmarklet APIs (experimental)](#bookmarklet-apis-experimental)
+1. [How to install on Chromium-based browsers such as Google Chrome](#how-to-install-on-chromium-based-browsers-such-as-google-chrome)
 
 ## About
 <p>This Extension is a fork of "Swift Selection Search (SSS)".</p>
@@ -19,8 +20,8 @@
 	&nbsp;&nbsp;<a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> -> "Popup/icons behaviour" -> "Opening behaviour":<br>
 	&nbsp;&nbsp;(Off / Auto / Hold Alt / Keyboard-only / Middle mouse button / Click / Drag)</p>
 <br>
-<p>There are <a target="_blank" href="https://addons.mozilla.org/firefox/addon/searchfrompopuporcontextmenu/">Firefox</a> and <a target="_blank" href="https://microsoftedge.microsoft.com/addons/detail/hlikagndoiibjkblhopoajeonpkfgiko">Microsoft Edge(Chrome)</a> versions.</p>
-<p>Microsoft Edge version also works with Chromium-based browsers such as Chrome, but there's no technical support.</p>
+<p>There are <a target="_blank" href="https://addons.mozilla.org/firefox/addon/searchfrompopuporcontextmenu/">Firefox</a> and <a target="_blank" href="https://microsoftedge.microsoft.com/addons/detail/hlikagndoiibjkblhopoajeonpkfgiko">Microsoft Edge</a> versions.</p>
+<p>Microsoft Edge version also works with <a href="#how-to-install-on-chromium-based-browsers-such-as-google-chrome">Chromium-based browsers such as Google Chrome</a>, but there's no technical support.</p>
 
 ### detail
 <p>please see <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/blob/master/README.md#readme">this page</a></p>
@@ -41,7 +42,7 @@
 
 ## Change keyboard shortcuts
 * Firefox: [Manage extension shortcuts in Firefox](https://support.mozilla.org/kb/manage-extension-shortcuts-firefox).
-* Chrome: Type `chrome://extensions/shortcuts` in the address bar and press Enter.
+* Chrome, Edge: Type `chrome://extensions/shortcuts` in the address bar and press Enter.
 
 ## Tips
 If you select a search engine while popup searchBox is empty, it will be searched by the contents of the clipboard.
@@ -64,6 +65,9 @@ If you omit `!g`, you will be searched with the engine associated with `Enter`. 
 | Meta+g | `s !m+g searchQuery` |
 | Ctrl+Shift+g | `s !cs+g searchQuery` |
 | Ctrl+Shift+Alt+g | `s !csa+g searchQuery` |
+
+The tab that displays the results follows the instructions from the browser.  
+cf. [Firefox keyboard shortcuts](https://support.mozilla.org/en-US/kb/keyboard-shortcuts-perform-firefox-tasks-quickly#w_windows-tabs), [Chrome keyboard shortcuts](https://support.google.com/chrome/answer/157179)
 
 If two or more extensions define the same keyword(`s`), then the extension that was installed last gets to control the keyword. Any previously installed extensions that defined the same keyword will no longer be able to use the omnibox API.
 
@@ -172,3 +176,18 @@ If two or more extensions define the same keyword(`s`), then the extension that 
 
 ## Bookmarklet APIs (experimental)
 <p>please see <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/wiki/Bookmarklet-APIs">this Wiki</a></p>
+
+## How to install on Chromium-based browsers such as Google Chrome
+1. Download [spc.crx (right-click and select "Save link as...")](https://edge.microsoft.com/extensionwebstorebase/v1/crx?response=redirect&x=id%3Dhlikagndoiibjkblhopoajeonpkfgiko%26installsource%3Dondemand%26uc) from Microsoft Edge Addons.  
+   If you cannot download it, please use another browser or curl.  
+   e.g.
+   ```
+   curl -o spc.crx -L "https://edge.microsoft.com/extensionwebstorebase/v1/crx?response=redirect&x=id%3Dhlikagndoiibjkblhopoajeonpkfgiko%26installsource%3Dondemand%26uc"
+   ```
+1. Unpack crx with 7-Zip or similar.
+1. Type `chrome://extensions/` in the address bar and press Enter.
+1. Enable Developer Mode by clicking the toggle switch next to Developer mode.
+1. Click the Load unpacked button and select the extension directory(2.).
+1. (Optional) Disable Developer Mode.
+
+To update, overwrite the extension directory.
