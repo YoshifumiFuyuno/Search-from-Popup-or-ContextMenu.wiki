@@ -3,6 +3,25 @@ If you have a good CSS, please share it.
 
 ## Press to expand/collapse
 
+***
+
+### For "Highlight" (<a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> -> "Highlight")
+
+<details><summary>/*# Display the corresponding shortcut key */</summary>
+
+```CSS
+[data-spcmark]::after {
+  content: attr(data-spcmark);
+  vertical-align: super;
+  font-size: 80%;
+}
+```
+</details>
+
+***
+
+### For "Popup/icons look" (<a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> -> "Popup/icons look")
+
 <details><summary>/*# Do not animate moves when "Popup animation duration" is enabled */</summary>
 
 ```CSS
@@ -118,7 +137,7 @@ If you have a good CSS, please share it.
 <details><summary>/*# Add badge to icons that have "(en)" in the engine name */</summary>
 
 ```CSS
-li[data-name*="(en)"] > * > .icon:before {
+li[data-name*="(en)"] > * > .icon::before {
   .spc-badge;
   content: "E";
   /* Can be customized (individual) */

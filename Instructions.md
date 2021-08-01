@@ -5,7 +5,9 @@
 1. [Change keyboard shortcuts](#change-keyboard-shortcuts)
 1. [Tips](#tips)
 1. [How to use Omnibox search](#how-to-use-omnibox-search)
-   1. [input example](#input-example)
+   1. [How to specify the engine by name or URL](#how-to-specify-the-engine-by-name-or-url)
+   1. [How to specify with Hotkey](#how-to-specify-with-hotkey)
+      1. [input example](#input-example)
 1. [Quick setup](#quick-setup)
 1. [Problems?](#problems)
 1. [I don't know how to add a particular site...](#i-dont-know-how-to-add-a-particular-site)
@@ -48,16 +50,21 @@
 If you select a search engine while popup searchBox is empty, it will be searched by the contents of the clipboard.
 
 ## How to use Omnibox search
+### How to specify the engine by name or URL:
+`s [!Engine name OR URL] searchQuery`  
+e.g. `s !google searchQuery`  
+Partial match. Not case-sensitive. After the space, it is interpreted as searchQuery.
+
+### How to specify with Hotkey:
 1. Set Hotkey to the search engine from <a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a>. (For example `g`)
 1. Type `s !g searchQuery` in your browser Omnibox(address bar) and confirm, and the engine associated with `g` will search.
 
-Suggestions can also be used if the suggestion function is enabled.
 If you omit `!g`, you will be searched with the engine associated with `Enter`. It may be useful to set Enter to the Hotkey of the engine you use most often.
 
-### input example:
+#### input example:
 | Hotkey | Omnibox Input |
 | ---- | ---- |
-| Enter | `s searchQuery` |
+| Enter | `s searchQuery`<br> or <br>`s !enter searchQuery` or <br>`s "!searchQuery"` |
 | g | `s !g searchQuery` |
 | Ctrl+g | `s !c+g searchQuery` |
 | Shift+g | `s !s+g searchQuery` |
@@ -65,8 +72,11 @@ If you omit `!g`, you will be searched with the engine associated with `Enter`. 
 | Meta+g | `s !m+g searchQuery` |
 | Ctrl+Shift+g | `s !cs+g searchQuery` |
 | Ctrl+Shift+Alt+g | `s !csa+g searchQuery` |
+<br>
 
-The tab that displays the results follows the instructions from the browser.  
+Suggestions can also be used if the suggestion function is enabled.  
+The tab that displays the results follows the [instructions from the browser](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/omnibox/OnInputEnteredDisposition).  
+For example, if you want to do multipleSearch, you can use <kbd>Alt+Enter</kbd> to open a new tab.  
 cf. [Firefox keyboard shortcuts](https://support.mozilla.org/en-US/kb/keyboard-shortcuts-perform-firefox-tasks-quickly#w_windows-tabs), [Chrome keyboard shortcuts](https://support.google.com/chrome/answer/157179)
 
 If two or more extensions define the same keyword(`s`), then the extension that was installed last gets to control the keyword. Any previously installed extensions that defined the same keyword will no longer be able to use the omnibox API.
@@ -90,6 +100,16 @@ If two or more extensions define the same keyword(`s`), then the extension that 
 <ul>
 	<li><em>Fork(This Extension)-specific issues please contact <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/issues">GitHub Issues</a> in Japanese or Your first language.</em></li>
 	<li>For the extension to work on the Mozilla Web site, you must change the "<var>privacy.resistFingerprinting.block_mozAddonManager</var>" and "<var>extensions.webextensions.restrictedDomains</var>". Please refer to <a target="_blank" href="https://www.ghacks.net/2017/10/27/how-to-enable-firefox-webextensions-on-mozilla-websites/">How to enable Firefox WebExtensions on Mozilla websites - gHacks Tech News</a></li>
+	<li>Why doesn't it work in Reader View?
+		<ul>
+			<li>Browser limitations.</li>
+		</ul>
+	</li>
+	<li>Why doesn't it work in PDF viewer?
+		<ul>
+			<li>Browser limitations.</li>
+		</ul>
+	</li>
 </ul>
 
 ## I don't know how to add a particular site...
@@ -185,7 +205,7 @@ If two or more extensions define the same keyword(`s`), then the extension that 
    curl -o spc.crx -L "https://edge.microsoft.com/extensionwebstorebase/v1/crx?response=redirect&x=id%3Dhlikagndoiibjkblhopoajeonpkfgiko%26installsource%3Dondemand%26uc"
    ```
 1. Unpack crx with 7-Zip or similar.
-1. Type `chrome://extensions/` in the address bar and press Enter.
+1. Type `chrome://extensions` in the address bar and press Enter.
 1. Enable Developer Mode by clicking the toggle switch next to Developer mode.
 1. Click the Load unpacked button and select the extension directory(2.).
 1. (Optional) Disable Developer Mode.
