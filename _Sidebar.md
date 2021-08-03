@@ -1,1 +1,0 @@
-https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu.wiki.git
