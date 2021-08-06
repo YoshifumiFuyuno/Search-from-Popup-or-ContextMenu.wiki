@@ -18,6 +18,25 @@ If you have a good CSS, please share it.
 ```
 </details>
 
+<details><summary>/*# Highlight is underlined */</summary>
+
+```CSS
+[data-spcmark] {
+  background: transparent;
+  border-bottom: .2em solid tan;
+}
+[data-spcmark="0"] {
+  border-bottom-color: plum;
+}
+[data-spcmark="1"] {
+  border-bottom-color: aqua;
+}
+[data-spcmark="2"] {
+  border-bottom-color: silver;
+}
+```
+</details>
+
 ***
 
 ### For "Popup/icons look" (<a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> -> "Popup/icons look")
