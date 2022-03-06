@@ -99,7 +99,6 @@ If two or more extensions define the same keyword(`s`), then the extension that 
 </blockquote>
 <ul>
 	<li><em>Fork(This Extension)-specific issues please contact <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/issues">GitHub Issues</a> in Japanese or Your first language.</em></li>
-	<li>For the extension to work on the Mozilla Web site, you must change the "<var>privacy.resistFingerprinting.block_mozAddonManager</var>" and "<var>extensions.webextensions.restrictedDomains</var>". Please refer to <a target="_blank" href="https://www.ghacks.net/2017/10/27/how-to-enable-firefox-webextensions-on-mozilla-websites/">How to enable Firefox WebExtensions on Mozilla websites - gHacks Tech News</a></li>
 	<li>Why doesn't it work in Reader View?
 		<ul>
 			<li>Browser limitations.</li>
@@ -108,6 +107,17 @@ If two or more extensions define the same keyword(`s`), then the extension that 
 	<li>Why doesn't it work in PDF viewer?
 		<ul>
 			<li>Browser limitations.</li>
+		</ul>
+	</li>
+	<li>Why doesn't bookmarklet work in the sidebar?
+		<ul>
+			<li>Browser limitations.</li>
+		</ul>
+	</li>
+	<li>Firefox only
+		<ul>
+			<li>For the extension to work on the Mozilla Web site, you must change the "<var>privacy.resistFingerprinting.block_mozAddonManager</var>" and "<var>extensions.webextensions.restrictedDomains</var>". Please refer to <a target="_blank" href="https://www.ghacks.net/2017/10/27/how-to-enable-firefox-webextensions-on-mozilla-websites/">How to enable Firefox WebExtensions on Mozilla websites - gHacks Tech News</a></li>
+			<li>For the popup to work with https://raw.githubusercontent.com/mozilla/web-ext/master/README.md , etc., you must disable the <a target="_blank" href="https://en.wikipedia.org/wiki/Content_Security_Policy">Content Security Policy(CSP)</a>. Please refer to <a target="_blank" href="https://www.ibm.com/support/pages/disabling-content-security-policy-csp">Disabling Content Security Policy (CSP) - IBM</a>. <strong>Not recommended</strong>.</li>
 		</ul>
 	</li>
 </ul>
@@ -211,3 +221,5 @@ If two or more extensions define the same keyword(`s`), then the extension that 
 1. (Optional) Disable Developer Mode.
 
 To update, overwrite the extension directory.
+
+![Loading an unpacked extension](https://wd.imgix.net/image/BhuKGJaIeLNPW9ehns59NfwqKxF2/vOu7iPbaapkALed96rzN.png)

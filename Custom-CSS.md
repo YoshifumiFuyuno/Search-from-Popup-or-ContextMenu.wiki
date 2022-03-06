@@ -26,13 +26,19 @@ If you have a good CSS, please share it.
   border-bottom: .2em solid tan;
 }
 [data-spcmark="0"] {
-  border-bottom-color: plum;
-}
-[data-spcmark="1"] {
   border-bottom-color: aqua;
 }
+[data-spcmark="1"] {
+  border-bottom-color: hotpink;
+}
 [data-spcmark="2"] {
-  border-bottom-color: silver;
+  border-bottom-color: plum;
+}
+
+/* Omit 3 to 8 */
+
+[data-spcmark="9"] {
+  border-bottom-color: red;
 }
 ```
 </details>
