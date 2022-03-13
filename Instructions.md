@@ -16,7 +16,8 @@
 1. [How to install on Chromium-based browsers such as Google Chrome](#how-to-install-on-chromium-based-browsers-such-as-google-chrome)
 
 ## About
-<p>This Extension is a fork of "Swift Selection Search (SSS)".</p>
+<p>This Extension is a fork of "Swift Selection Search (SSS)".<br>
+<em><strong>Please note that this is not a successor to SSS.</strong></em> Do not equate.</p>
 <p>When you select text or image on a webpage, you can quickly search from the popup or contextmenu.</p>
 <p><strong>By default, popup appears when you drag an image, selected text, or link, but you can choose from the following behaviors.</strong><br>
 	&nbsp;&nbsp;<a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> -> "Popup/icons behaviour" -> "Opening behaviour":<br>
