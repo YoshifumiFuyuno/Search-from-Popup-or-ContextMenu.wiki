@@ -16,18 +16,20 @@
 1. [How to install on Chromium-based browsers such as Google Chrome](#how-to-install-on-chromium-based-browsers-such-as-google-chrome)
 
 ## About
-<p>This Extension is a fork of "Swift Selection Search (SSS)".<br>
-<em><strong>Please note that this is not a successor to SSS.</strong></em> Do not equate.</p>
-<p>When you select text or image on a webpage, you can quickly search from the popup or contextmenu.</p>
-<p><strong>By default, popup appears when you drag an image, selected text, or link, but you can choose from the following behaviors.</strong><br>
-	&nbsp;&nbsp;<a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> -> "Popup/icons behaviour" -> "Opening behaviour":<br>
-	&nbsp;&nbsp;(Off / Auto / Hold Alt / Keyboard-only / Middle mouse button / Click / Drag)</p>
-<br>
-<p>There are <a target="_blank" href="https://addons.mozilla.org/firefox/addon/searchfrompopuporcontextmenu/">Firefox</a> and <a target="_blank" href="https://microsoftedge.microsoft.com/addons/detail/hlikagndoiibjkblhopoajeonpkfgiko">Microsoft Edge</a> versions.</p>
-<p>Microsoft Edge version also works with <a href="#how-to-install-on-chromium-based-browsers-such-as-google-chrome">Chromium-based browsers such as Google Chrome</a>, but there's no technical support.</p>
+This WebExtension is a fork of "Swift Selection Search (SSS)".  
+This is a customized version of SSS for *my own use*.
+
+When you select text or image on a webpage, you can quickly search from the popup or contextmenu.
+
+**By default, popup appears when you drag an image, selected text, or link, but you can choose from the following behaviors.**  
+	&nbsp;&nbsp;<a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> -> "Popup/icons behaviour" -> "Opening behaviour":  
+	&nbsp;&nbsp;(Off / Auto / Hold Alt / Keyboard-only / Middle mouse button / Click / Drag)
+
+There are <a target="_blank" href="https://addons.mozilla.org/firefox/addon/searchfrompopuporcontextmenu/">Firefox</a> and <a target="_blank" href="https://microsoftedge.microsoft.com/addons/detail/hlikagndoiibjkblhopoajeonpkfgiko">Microsoft Edge</a> versions.  
+Microsoft Edge version also works with <a href="#how-to-install-on-chromium-based-browsers-such-as-google-chrome">Chromium-based browsers such as Google Chrome</a>, but there's no technical support.
 
 ### detail
-<p>please see <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/blob/master/README.md#readme">this page</a></p>
+please see <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/blob/master/README.md#readme">this page</a>
 
 ## Add search engine
 * Add the engine you need in one click.  
