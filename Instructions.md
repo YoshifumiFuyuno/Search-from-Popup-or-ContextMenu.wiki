@@ -13,6 +13,7 @@
 1. [I don't know how to add a particular site...](#i-dont-know-how-to-add-a-particular-site)
 1. [Advanced usage](#advanced-usage)
 1. [Bookmarklet APIs (experimental)](#bookmarklet-apis-experimental)
+1. [Launch external applications (other browsers, yt-dlp, etc.)](#launch-external-applications-other-browsers-yt-dlp-etc)
 1. [How to install on Chromium-based browsers such as Google Chrome](#how-to-install-on-chromium-based-browsers-such-as-google-chrome)
 
 ## About
@@ -209,6 +210,9 @@ If two or more extensions define the same keyword(`s`), then the extension that 
 
 ## Bookmarklet APIs (experimental)
 <p>please see <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/wiki/Bookmarklet-APIs">this Wiki</a></p>
+
+## Launch external applications (other browsers, yt-dlp, etc.)
+<p>please see <a target="_blank" href="https://github.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/wiki/Launching-external-apps">this Wiki</a></p>
 
 ## How to install on Chromium-based browsers such as Google Chrome
 1. Download [spc.crx (right-click and select "Save link as...")](https://edge.microsoft.com/extensionwebstorebase/v1/crx?response=redirect&x=id%3Dhlikagndoiibjkblhopoajeonpkfgiko%26installsource%3Dondemand%26uc) from Microsoft Edge Addons.  

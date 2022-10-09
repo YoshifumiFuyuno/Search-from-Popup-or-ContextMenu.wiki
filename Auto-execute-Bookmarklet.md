@@ -24,7 +24,7 @@ if(!spc.spc.event.modifiers?.includes("Ctrl")) // ?. is supported in Firefox 74 
 <details open><summary><a id="filtersearchenginesbasedontheselectedword"></a>/*# Filter search engines based on the selected word (For <a target="_blank" href="https://en.wikipedia.org/wiki/International_Standard_Book_Number">ISBN</a>) */</summary>
 
 ```javascript
-if(/^\d{13}$/.test(getSelection())) {
+if(/^\d{13}$/.test(getSelection().toString().replaceAll("-", "").trim())) {
   setTimeout(()=>{
     const fbox = spc.spc.popup.querySelector("#commandbox");
     fbox.value = "book";
