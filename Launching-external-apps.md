@@ -5,6 +5,8 @@ If you have a good examples, please share it.
 * [SPCNMH](https://github.com/YoshifumiFuyuno/SPC-Native-Messaging-Host) must be installed.
 * Require nativeMessaging permission. (<a href="#SPC!Options"><img src="https://raw.githubusercontent.com/YoshifumiFuyuno/Search-from-Popup-or-ContextMenu/57db9db/src/res/icons/icon48.png" width="16">add-on options</a> -> "General" -> "Bookmarklet: request optional_permissions")
 
+After meeting the above conditions, restart your browser.
+
 ## Usage
 Use this as a bookmarklet.
 
@@ -33,7 +35,7 @@ Use this as a bookmarklet.
 
 ### e.g.
 ```javascript
-javascript:spc.spc.sendNativeMessage({path: String.raw`"%ProgramFiles%\Google\Chrome\Application\chrome.exe" "${{searchTerms}}"`});
+javascript:spc.spc.sendNativeMessage({path: String.raw`"C:\Program Files\Google\Chrome\Application\chrome.exe" "${{searchTerms}}"`});
 ```
 ```javascript
 javascript:spc.spc.sendNativeMessage({path: String.raw`"C:\Program Files\Google\Chrome\Application\chrome.exe" "${location}"`});
@@ -42,5 +44,8 @@ javascript:spc.spc.sendNativeMessage({path: String.raw`"C:\Program Files\Google\
 javascript:spc.spc.sendNativeMessage({path: String.raw`start yt-dlp -P "%USERPROFILE%\Desktop" "${location}"`});
 ```
 ```javascript
-javascript:{const filepath = `%temp%\\${location.pathname.split("/").pop()}`; spc.spc.sendNativeMessage({path: String.raw`curl -o "${filepath}" "${location}" & "%windir%\system32\mspaint.exe" "${filepath}"`})};
+javascript:{const filepath = `%temp%\\${location.pathname.split("/").pop()}`; spc.spc.sendNativeMessage({path: String.raw`curl -o "${filepath}" "${location}" & mspaint.exe "${filepath}"`})};
 ```
+
+Note:
+Currently, the exe version of SPCNMH runs as an x86 application. Therefore, on Windows x64, the environment variable "%ProgramFiles%" refers to "C:\Program Files (x86)".
