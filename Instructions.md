@@ -227,6 +227,7 @@ If two or more extensions define the same keyword(`s`), then the extension that 
 1. Click the Load unpacked button and select the extension directory(2.).
 1. (Optional) Disable Developer Mode.
 
-To update, overwrite the extension directory.
+To update, overwrite the extension directory.  
+**Please note that this is not an automatic update.**
 
 ![Loading an unpacked extension](https://wd.imgix.net/image/BhuKGJaIeLNPW9ehns59NfwqKxF2/vOu7iPbaapkALed96rzN.png)
